@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For You 🌸</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(to top, #e6ecf5, #ffffff);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    font-family: 'Georgia', serif;
+}
+
+/* envelope */
+.envelope {
+    width: 200px;
+    height: 120px;
+    background: #fff;
+    position: relative;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.envelope:before {
+    content: "";
+    position: absolute;
+    top: 0;
+    border-width: 60px 100px;
+    border-style: solid;
+    border-color: transparent transparent #ddd transparent;
+}
+
+.card {
+    display: none;
+    background: #f8f8f8;
+    padding: 30px;
+    border-radius: 10px;
+    width: 300px;
+    text-align: center;
+    position: relative;
+}
+
+/* flowers */
+.flower {
+    position: absolute;
+    width: 100px;
+    cursor: pointer;
+    animation: float 4s ease-in-out infinite;
+}
+
+@keyframes float {
+    0% { transform: translateY(0px);}
+    50% { transform: translateY(-10px);}
+    100% { transform: translateY(0px);}
+}
+
+/* petals */
+.petal {
+    position: absolute;
+    font-size: 20px;
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    from {transform: translateY(-10vh);}
+    to {transform: translateY(100vh);}
+}
+
+/* typing text */
+#letter {
+    margin-top: 15px;
+    font-size: 16px;
+    white-space: pre-line;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="envelope" onclick="openCard()"></div>
+
+<div class="card" id="card">
+    <h3>Happy Birthday 💖</h3>
+
+```
+<div id="letter"></div>
+
+<img src="https://pngimg.com/uploads/lily/lily_PNG15.png" class="flower" style="top:-40px; left:-40px;" onclick="extra(1)">
+<img src="https://pngimg.com/uploads/lily/lily_PNG15.png" class="flower" style="bottom:-40px; right:-40px;" onclick="extra(2)">
+```
+
+</div>
+
+<audio autoplay loop>
+<source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3">
+</audio>
+
+<script>
+function openCard() {
+    document.querySelector(".envelope").style.display = "none";
+    document.getElementById("card").style.display = "block";
+    typeText();
+}
+
+/* typing effect */
+let text = "You’ve been in my life for so many years...\nAnd somehow, even from far away,\nyou’re still one of the closest people to me.\n\nI hope this year gives you everything you deserve 💖";
+
+let i = 0;
+function typeText() {
+    if (i < text.length) {
+        document.getElementById("letter").innerHTML += text.charAt(i);
+        i++;
+        setTimeout(typeText, 40);
+    }
+}
+
+/* extra messages */
+function extra(num) {
+    if (num === 1) alert("You make everything feel lighter 🌸");
+    if (num === 2) alert("I’m so lucky to have you 💖");
+}
+
+/* falling petals */
+for (let i = 0; i < 25; i++) {
+    let petal = document.createElement("div");
+    petal.innerHTML = "🌸";
+    petal.classList.add("petal");
+    petal.style.left = Math.random() * 100 + "vw";
+    petal.style.animationDuration = (3 + Math.random() * 5) + "s";
+    document.body.appendChild(petal);
+}
+</script>
+
+</body>
+</html>
